@@ -9,6 +9,9 @@ nekoOS 2.0 の変更分を、ツリー内パス構造のまま収録したリポ
 - `frameworks/base/packages/overlays/FontNekoBarlowOverlay`
   Barlow フォントを使う nekoOS 用フォントオーバーレイです。
   Barlow は SIL Open Font License 1.1 のオープンソースフォントです。
+- `frameworks/base/services/permission/java/com/android/server/permission/access/appop/AppOpService.kt`
+  AppOpService の NPE 恒久修正（`?: return@let`、build21 以降）。HealthConnect の
+  権限定義が欠けた場合に system_server がクラッシュループする問題を防ぎます。
 
 適用方法は nekoos_manifest リポジトリ（local manifest の copyfile で
 主要ファイルを配置します）を参照してください。
